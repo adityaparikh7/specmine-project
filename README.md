@@ -56,6 +56,17 @@ Suggested order: read `reports/tables/README.md`, then the pages for
 `spec_file_commits` (the tables the RQs use), then open the CSVs in
 `data/rq_sample/` to see real rows side by side. The CSVs open directly in Excel.
 
+## Research questions
+
+```bash
+python run.py rq1     # stages 1-2, RQ1 tables and Figures 1-2   -> reports/rq1.md
+python run.py rq2     # stage 4, RQ2 tables and Figures 3-4      -> reports/rq2.md (run rq1 first)
+```
+
+Add `--sample` to either to run it on the small committed sample. RQ2 compares the
+missing-file rate across task kinds, change status and repository characteristics
+(language, stars, size, activity, age, owner); its numbers are in `tables/rq2.md`.
+
 ## Deeper checks and tests
 
 ```bash

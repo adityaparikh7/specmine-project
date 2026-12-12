@@ -5,10 +5,11 @@
     python run.py explore           table pages, CSV samples, RQ sample
     python run.py checks            deeper checks and reports/data_report.md
     python run.py rq1               stages 1-2, RQ1 tables, checkbox analysis, Figures 1-2
+    python run.py rq2               stage 4 (repository features), RQ2 tables, Figures 3-4 (run rq1 first)
     python run.py test              unit tests
     python run.py all               all of the above, in order
 
-Add --sample to `checks` or `rq1` to run it on the small committed sample in data/sample/.
+Add --sample to `checks`, `rq1` or `rq2` to run it on the small committed sample in data/sample/.
 Each step runs its scripts one after another and stops at the first failure.
 """
 import os
@@ -34,6 +35,9 @@ STEPS = {
             "src/05_rq1_prevalence.py",
             "src/07_checkbox.py",
             "src/figures_rq1.py"],
+    "rq2": ["src/04_repo_features.py",
+            "src/06_rq2_variation.py",
+            "src/figures_rq2.py"],
     "test": ["-m", "pytest", "-q", "tests"],
 }
 

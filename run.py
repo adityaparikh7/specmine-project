@@ -6,10 +6,11 @@
     python run.py checks            deeper checks and reports/data_report.md
     python run.py rq1               stages 1-2, RQ1 tables, checkbox analysis, Figures 1-2
     python run.py rq2               stage 4 (repository features), RQ2 tables, Figures 3-4 (run rq1 first)
+    python run.py rq3               stage 3 (agent credit), RQ3 tables, Figure 5 (run rq1 first)
     python run.py test              unit tests
     python run.py all               all of the above, in order
 
-Add --sample to `checks`, `rq1` or `rq2` to run it on the small committed sample in data/sample/.
+Add --sample to `checks`, `rq1`, `rq2` or `rq3` to run it on the small committed sample in data/sample/.
 Each step runs its scripts one after another and stops at the first failure.
 """
 import os
@@ -38,6 +39,9 @@ STEPS = {
     "rq2": ["src/04_repo_features.py",
             "src/06_rq2_variation.py",
             "src/figures_rq2.py"],
+    "rq3": ["src/03_agent_credit.py",
+            "src/09_rq3_credit.py",
+            "src/figures_rq3.py"],
     "test": ["-m", "pytest", "-q", "tests"],
 }
 

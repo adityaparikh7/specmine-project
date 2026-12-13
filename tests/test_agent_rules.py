@@ -14,6 +14,14 @@ def test_author_bot_accounts():
     assert r.classify("devin-ai-integration[bot]", "", "")[0] == "Devin"
 
 
+def test_bot_logins_found_in_the_data():
+    assert r.classify("codex-scheduled-tasks[bot]", "", "") == ("Codex", "author", "agent")
+    assert r.classify("d-sorgclaudeagent[bot]", "", "")[0] == "Claude"
+    assert r.classify("opencode-agent[bot]", "", "")[0] == "OpenCode"
+    assert r.classify("kilo-code-bot[bot]", "", "")[0] == "Kilo Code"
+    assert r.classify("lovable-dev[bot]", "", "") == ("Lovable", "author", "app_builder")
+
+
 def test_aider_author_name():
     assert r.classify("someone", "Jane Doe (aider)", "")[:2] == ("Aider", "author")
 

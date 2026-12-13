@@ -33,9 +33,19 @@ AGENT_LOGINS = {
     "cursoragent": "Cursor",
     "openhands-agent": "OpenHands",
     "amazon-q-developer[bot]": "Amazon Q",
+    # found in the data by 03_agent_credit.py (tables/agent_unmatched_signals.csv)
+    "claude": "Claude",
+    "codex": "Codex",
+    "codex-scheduled-tasks[bot]": "Codex",
+    "d-sorgcodexagent[bot]": "Codex",
+    "d-sorgclaudeagent[bot]": "Claude",
+    "jessica-claude[bot]": "Claude",
+    "opencode-agent[bot]": "OpenCode",
+    "kilo-code-bot[bot]": "Kilo Code",
+    "lovable-dev[bot]": "Lovable",
 }
 
-APP_BUILDERS = {"Caffeine"}
+APP_BUILDERS = {"Caffeine", "Lovable"}
 
 REVIEW_BOT_LOGINS = {
     "coderabbitai[bot]", "gemini-code-assist[bot]", "sourcery-ai[bot]",

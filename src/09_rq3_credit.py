@@ -146,10 +146,14 @@ def pr_branches(con):
 
 def checked_population():
     refs = read_derived("refs_with_intent")
+    if "change_id" not in refs.columns and "artifact_path" in refs.columns:
+        # the change folder is the artifact path without its file name (.../<change>/tasks.md)
+        refs["change_id"] = refs["artifact_path"].str.replace(r"/[^/]+$", "", regex=True)
     need = {"repo_name", "change_id", "archived", "analyzable", "task_done", "intent", "missing"}
     if not need <= set(refs.columns):
         raise RuntimeError(f"refs_with_intent.parquet lacks the columns {sorted(need - set(refs.columns))}; "
-                           "run `python run.py rq1` first")
+                           f"its columns are {list(refs.columns)}. Run `python run.py rq1` first, "
+                           "or send this message to Claude.")
     pop = refs[refs["analyzable"] & (refs["task_done"] == 1) & refs["intent"].isin(INTENTS)].copy()
     pop["status"] = np.where(pop["archived"], "archived", "in progress")
     pop["missing"] = pop["missing"].astype(int)

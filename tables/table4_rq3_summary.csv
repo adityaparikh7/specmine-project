@@ -1,0 +1,12 @@
+﻿metric,value
+spec commits in window,349153.0
+repositories,72844.0
+share crediting an agent (Caffeine not counted),0.23954541418804937
+share crediting an agent (Caffeine counted),0.3255821946252789
+share labeled agent-credited,0.23954541418804937
+share labeled likely human,0.4732653020309148
+share labeled unknown,0.2871892837810358
+repositories with at least 5 commits,14692.0
+mean per-repository agent share (repos with >= 5 commits),0.23671095127939
+repositories that credit an agent at least once,15956.0
+share of credited commits held by the top 10% of crediting repositories,0.5995958774719625

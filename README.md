@@ -182,7 +182,7 @@ The code stays plain and easy to follow:
 - Agent credit is what commits show (bot authors, `Co-authored-by` trailers,
   "Generated with" lines). Agents that leave no trace are not seen, so the RQ3 share
   is a lower bound.
-- The report's main regression table (odds ratios with bare file name, test file and
-  change size) and its top-5% concentration figure come from a separate review run of
-  RQ2; `src/06_rq2_variation.py` has a simpler model and reports top-10 and top-10%
-  concentration.
+- RQ1 (`05`) and RQ2 (`06`) draw their bootstrap resamples over slightly different
+  sets of repositories, so the same interval can differ by 0.1 point between
+  `tables/table1_rq1.csv` and `tables/rq2_robustness.csv` (for example +0.8 vs +0.7
+  for the lower end of the RQ1 gap).
